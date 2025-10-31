@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Liberty Company 2026 - Recibe tu paga</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#f59e0b;--muted:#9aa4b2;--white:#eef2ff}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071028 0%, #081428 60%);display:flex;align-items:center;justify-content:center;padding:24px;color:var(--white)}
+    .container{width:100%;max-width:760px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.7);overflow:hidden}
+    header{padding:28px 32px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:center}
+    .logo{font-size:32px;font-weight:800;color:var(--accent);margin-bottom:8px}
+    h2{font-size:18px;color:var(--muted);margin:0}
+    form{padding:24px 32px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type=text],input[type=url],select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:var(--white);font-size:14px}
+    textarea{min-height:100px;resize:vertical}
+    .tips{font-size:12px;color:var(--muted);margin-top:6px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;background:var(--accent);color:#09101a;border:none;font-weight:600;cursor:pointer}
+    .muted-note{font-size:13px;color:var(--muted);text-align:center;padding:18px 22px;border-top:1px solid rgba(255,255,255,0.02)}
+    @media (max-width:640px){form{grid-template-columns:1fr;padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="logo">Liberty Company 2026</div>
+      <h2>Recibe tu paga</h2>
+    </header>
+
+    <form id="reviewForm" novalidate>
+      <div>
+        <label for="app">Aplicación de contacto <span style="color:var(--accent)">*</span></label>
+        <select id="app" name="app" required>
+          <option value="">Selecciona...</option>
+          <option>Discord</option>
+          <option>WhatsApp</option>
+          <option>Telegram</option>
+          <option>Facebook</option>
+          <option>Instagram</option>
+          <option>Otra</option>
+        </select>
+        <div class="tips">Elige la aplicación por la que podemos contactarte.</div>
+      </div>
+
+      <div>
+        <label for="contact">Usuario o enlace de contacto <span style="color:var(--accent)">*</span></label>
+        <input id="contact" name="contact" type="text" placeholder="@usuario o enlace" required>
+        <div class="tips">Coloca tu usuario, nombre o enlace del perfil según la aplicación seleccionada.</div>
+      </div>
+
+      <div>
+        <label for="method">Método de pago</label>
+        <select id="method" name="method">
+          <option value="">Selecciona...</option>
+          <option>Fiverr</option>
+          <option>Upwork</option>
+          <option>PayPal</option>
+          <option>Robux</option>
+          <option>Criptomoneda</option>
+          <option>Yape</option>
+          <option>Nequi</option>
+          <option>Inventario de la tienda</option>
+          <option>Otro</option>
+        </select>
+        <div class="tips">Selecciona un método de pago disponible.</div>
+      </div>
+
+      <div>
+        <label for="paylink">Enlace o ID de pago</label>
+        <input id="paylink" name="paylink" type="url" placeholder="https:// o ID">
+        <div class="tips">Puedes dejarlo vacío si no aplica.</div>
+      </div>
+
+      <div class="full">
+        <label for="sheet">Enlace de la ficha (Google Sheets/Drive/Docs u otro) <span style="color:var(--accent)">*</span></label>
+        <input id="sheet" name="sheet" type="url" placeholder="https://docs.google.com/spreadsheets/..." required>
+        <div class="tips">Campo obligatorio: sube tu ficha o prueba completada.</div>
+      </div>
+
+      <div class="full">
+        <label for="notes">Notas (opcional)</label>
+        <textarea id="notes" name="notes" placeholder="Comentarios adicionales"></textarea>
+      </div>
+
+      <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column">
+          <small class="tips">Al enviar aceptas que verifiquemos los datos para procesar tu pago.</small>
+        </div>
+        <div>
+          <button type="submit" class="btn">Enviar registro</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="muted-note">¿Necesitas ayuda? Contacta con soporte de Liberty Company.</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('reviewForm');
+    const app = document.getElementById('app');
+    const contact = document.getElementById('contact');
+    const sheet = document.getElementById('sheet');
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      if(!app.value || !contact.value || !sheet.value){
+        alert('Por favor, completa los campos obligatorios.');
+        return;
+      }
+      const data = {
+        app: app.value,
+        contact: contact.value,
+        method: document.getElementById('method').value,
+        paylink: document.getElementById('paylink').value,
+        sheet: sheet.value,
+        notes: document.getElementById('notes').value,
+        ts: new Date().toISOString()
+      };
+      console.log('Datos enviados:', data);
+      alert('Registro enviado correctamente (simulación)');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
