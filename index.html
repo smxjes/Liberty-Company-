@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Company 2026 - Recibe tu paga</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #121212, #1f1f1f);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #ff6600;
+            padding: 20px 0;
+            border-bottom: 5px solid #cc5200;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+        section {
+            margin: 40px auto;
+            width: 90%;
+            max-width: 800px;
+            background: #222;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.5);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+        button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #e65c00;
+        }
+        footer {
+            margin-top: 50px;
+            background: #111;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Liberty Company 2026</h1>
+        <h2>Recibe tu paga</h2>
+    </header>
+
+    <section>
+        <h3>Formulario de pago</h3>
+        <form>
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+
+            <label for="metodo">Método de pago:</label>
+            <select id="metodo">
+                <option>Robux</option>
+                <option>Criptomoneda</option>
+                <option>Yape</option>
+                <option>Nequi</option>
+                <option>Inventario de la tienda</option>
+                <option>Otro</option>
+            </select>
+
+            <label for="contacto">¿Dónde prefieres que te contactemos?</label>
+            <select id="contacto">
+                <option>Discord</option>
+                <option>WhatsApp</option>
+                <option>Telegram</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>Otro (especificar abajo)</option>
+            </select>
+
+            <label for="otro">Otro contacto o comentario:</label>
+            <textarea id="otro" rows="3" placeholder="Coloca aquí tu usuario, número o comentario..."></textarea>
+
+            <button type="submit">Enviar solicitud</button>
+        </form>
+    </section>
+
+    <footer>
+        © 2026 Liberty Company. Todos los derechos reservados.
+    </footer>
+</body>
+</html>
